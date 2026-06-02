@@ -25,4 +25,12 @@ public class HelloController {
     public String helloPost(@RequestBody UserDTO userDTO) {
         return "Hello " + userDTO.getFirstName() + " from BridgeLabz";
     }
+
+    @PutMapping("/hello/put/{firstName}")
+    public String helloPut(
+            @PathVariable String firstName,
+            @RequestParam String lastName) {
+
+        return "Hello " + firstName + " " + lastName + " from BridgeLabz";
+    }
 }
