@@ -1,9 +1,7 @@
 package com.bridgelabz.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import com.bridgelabz.dto.UserDTO;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class HelloController {
@@ -21,5 +19,10 @@ public class HelloController {
     @GetMapping("/hello/param/{name}")
     public String helloParam(@PathVariable String name) {
         return "Hello " + name + " from BridgeLabz";
+    }
+
+    @PostMapping("/hello/post")
+    public String helloPost(@RequestBody UserDTO userDTO) {
+        return "Hello " + userDTO.getFirstName() + " from BridgeLabz";
     }
 }
